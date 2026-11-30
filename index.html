@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NET ERP · Sistemas de gestión por sector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#f5c518;--bg:#f1f5f9;--b1:#e2e8f0;--tx:#0f172a;--t2:#475569;--hd:#1e293b;--grd:#dcfce7;--rdd:#fee2e2;--bld:#dbeafe;--ord:#fef3c7;--r:10px;--r2:14px;--sa:#f5c518;--sat:#111}
+*{box-sizing:border-box}
+html{overflow-x:hidden;max-width:100vw;scroll-behavior:smooth}
+body{margin:0;font:14px/1.6 'Inter',sans-serif;color:var(--tx);background:#fff}
+a{color:inherit}
+.w{max-width:1000px;margin:0 auto;padding:0 20px}
+.bar{background:var(--hd);color:#fff;position:sticky;top:0;z-index:5}
+.bar .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px}
+.logo{font-weight:800;letter-spacing:.12em;font-size:17px;text-decoration:none;color:#fff}
+.logo span{color:var(--acc)}
+.bar nav{display:flex;gap:18px;font-size:13px;font-weight:500;overflow-x:auto;white-space:nowrap}
+.bar nav a{text-decoration:none;color:#cbd5e1;padding:6px 0}
+.bar nav a:hover,.bar nav a.on{color:#fff}
+.intro{padding:52px 0 28px}
+.intro h1{font-size:clamp(28px,5vw,40px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:0 0 12px;max-width:700px}
+.intro p{font-size:16px;color:var(--t2);max-width:640px;margin:0}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;padding:12px 0 8px}
+.sc2{display:flex;flex-direction:column;gap:8px;border:1px solid var(--b1);border-top:4px solid var(--c);border-radius:var(--r2);padding:20px;text-decoration:none;background:#fff}
+.sc2:hover{box-shadow:0 4px 14px rgba(15,23,42,.1)}
+.sc2 h3{margin:0;font-size:18px}
+.sc2 p{margin:0;color:var(--t2)}
+.sc2 ul{margin:4px 0;padding-left:18px;color:var(--t2);font-size:13px}
+.sc2 .pr{margin-top:auto;font-size:13px;color:var(--t2)}
+.sc2 .go{font-weight:700;color:var(--tx)}
+.back{display:inline-block;margin:22px 0 6px;color:var(--t2);text-decoration:none;font-size:13px}
+.sh h1{font-size:clamp(24px,4vw,32px);margin:0 0 4px;font-weight:800}
+.sh p{margin:0 0 18px;color:var(--t2)}
+.app{border:1px solid var(--b1);border-radius:var(--r2);overflow:hidden;background:var(--bg);box-shadow:0 1px 3px rgba(15,23,42,.08)}
+.ahd{background:var(--hd);color:#fff;display:flex;align-items:center;gap:14px;padding:0 16px;min-height:48px;flex-wrap:wrap}
+.ahd .logo{font-size:14px}
+.ahd .sec{font-size:12px;color:#cbd5e1}
+.ahd .u{margin-left:auto;font-size:12px;background:rgba(255,255,255,.1);border-radius:99px;padding:4px 12px}
+.ahd button{font:600 12px 'Inter';background:none;color:#cbd5e1;border:1px solid #475569;border-radius:8px;padding:5px 10px;cursor:pointer}
+.anav{background:#fff;border-bottom:1px solid var(--b1);display:flex;overflow-x:auto}
+.nt{border:0;background:none;padding:0 16px;min-height:44px;font:600 13px 'Inter';color:var(--t2);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+.nt.on{color:var(--tx);border-bottom-color:var(--sa)}
+.abody{padding:18px;min-height:320px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.kc{background:#fff;border:1px solid var(--b1);border-radius:var(--r);padding:12px 14px}
+.kv{font-size:24px;font-weight:800}
+.kv.w2{color:#b45309}
+.kl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--t2)}
+.card{background:#fff;border:1px solid var(--b1);border-radius:var(--r2);margin-bottom:14px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--b1)}
+.ct{font-weight:700;font-size:14px}
+.cb{padding:14px 16px}
+.fr{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.fg{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fg label{font-size:11px;font-weight:600;color:var(--t2)}
+.inp{border:1px solid #cbd5e1;border-radius:8px;padding:0 10px;min-height:38px;font:13px 'Inter';min-width:0;background:#fff;color:var(--tx)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border-radius:8px;font:600 13px 'Inter';border:1px solid var(--b1);background:#fff;color:var(--tx);cursor:pointer;text-decoration:none}
+.btn-a{background:var(--sa);color:var(--sat);border-color:var(--sa)}
+.btn-s{min-height:32px;padding:0 10px;font-size:12px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--t2);padding:9px 14px;background:#f8fafc}
+td{padding:9px 14px;border-top:1px solid var(--b1);vertical-align:middle}
+.bdg{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
+.b-v{background:var(--grd);color:#166534}.b-a{background:var(--ord);color:#92400e}.b-z{background:var(--bld);color:#1e40af}.b-r{background:var(--rdd);color:#991b1b}.b-g{background:#e2e8f0;color:#334155}
+.mut{color:var(--t2);font-size:12px}
+.att{margin:0;padding:0;list-style:none}
+.att li{padding:8px 0;border-top:1px solid var(--b1);font-size:13px}
+.att li:first-child{border-top:0}
+.msg{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px 12px;font-size:12px;margin-top:6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.nota{font-size:12px;color:var(--t2);margin:10px 2px 0}
+section{padding:40px 0;border-top:1px solid var(--b1);margin-top:28px}
+h2{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:0 0 6px}
+.sub{color:var(--t2);margin:0 0 20px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.plan{border:1px solid var(--b1);border-radius:var(--r2);padding:20px;display:flex;flex-direction:column;gap:6px}
+.plan.hl{border:2px solid var(--sa)}
+.plan h3{margin:0;font-size:16px}
+.plan .p{font-size:26px;font-weight:800}
+.plan .p small{font-size:12px;font-weight:500;color:var(--t2)}
+.plan ul{margin:6px 0 0;padding-left:18px;color:var(--t2);font-size:13px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.how b{display:block;margin-bottom:2px}
+.how span{color:var(--t2)}
+footer{background:var(--hd);color:#cbd5e1;padding:30px 0;font-size:13px;margin-top:40px}
+footer .w{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
+footer b{color:#fff;display:block;margin-bottom:2px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--hd);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;max-width:92vw;display:none;z-index:9;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#toast.er{background:#991b1b}
+svg text{font:11px 'Inter',sans-serif}
+@media(max-width:640px){.inp{width:100%}.fg{flex:1 1 140px}.abody{padding:12px}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="w">
+  <a class="logo" href="#inicio">NET<span>ERP</span></a>
+  <nav id="snav"></nav>
+</div></div>
+<div id="root"></div>
+<footer><div class="w">
+  <div><b>NET ERP</b>Sistemas de gestión por sector</div>
+  <div><b>WhatsApp</b>310 834 0344</div>
+  <div><b>Correo</b>duyertrucai@gmail.com</div>
+</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+/* ---------- utilidades ---------- */
+var TODAY=new Date();TODAY.setHours(12,0,0,0);
+function addD(n){var d=new Date(TODAY);d.setDate(d.getDate()+n);return d}
+function addM(d,n){var x=new Date(d);x.setMonth(x.getMonth()+n);return x}
+var MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function fd(d){return d.getDate()+' '+MES[d.getMonth()]}
+function dias(d){return Math.round((d-TODAY)/864e5)}
+function money(n){return '$ '+Math.round(n).toLocaleString('es-CO')}
+function hora(d){return d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'})}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function $(id){return document.getElementById(id)}
+function toast(m,er){var t=$('toast');t.textContent=m;t.className=er?'er':'';t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){t.style.display='none'},3800)}
+function bdg(t,c){return '<span class="bdg b-'+c+'">'+esc(t)+'</span>'}
+function opts(a,sel){return a.map(function(x){var v=Array.isArray(x)?x[0]:x,l=Array.isArray(x)?x[1]:x;return '<option value="'+esc(v)+'"'+(v===sel?' selected':'')+'>'+esc(l)+'</option>'}).join('')}
+function dist(a,b,c,d){var R=6371000,p=Math.PI/180,x=(c-a)*p,y=(d-b)*p;var h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*p)*Math.cos(c*p)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h))}
+function table(h,rows,id){return '<div class="tw"><table><thead><tr>'+h.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody'+(id?' id="'+id+'"':'')+'>'+rows+'</tbody></table></div>'}
+function kpis(a){return '<div class="sg">'+a.map(function(x){return '<div class="kc"><div class="kv'+(x[2]?' w2':'')+'">'+x[1]+'</div><div class="kl">'+x[0]+'</div></div>'}).join('')+'</div>'}
+function card(t,body,right){return '<div class="card"><div class="ch"><span class="ct">'+t+'</span>'+(right||'')+'</div><div class="cb">'+body+'</div></div>'}
+function cardT(t,tb,right){return '<div class="card"><div class="ch"><span class="ct">'+t+'</span>'+(right||'')+'</div>'+tb+'</div>'}
+function empty(c,n){return '<tr><td colspan="'+c+'" style="text-align:center;color:#475569">'+n+'</td></tr>'}
+
+/* ---------- sectores ---------- */
+var SEC={
+electricidad:{k:'elec',n:'Electricidad',e:'⚡',c:'#f5c518',t:'#111',
+ tag:'Para empresas de instalaciones y servicios eléctricos: órdenes de servicio, seguimiento de operarios con ubicación, inventario automático y mantenimientos.',
+ feats:['Registro de llegada del operario con ubicación','Inventario que descuenta solo al cerrar la orden','Mantenimientos con aviso de próxima visita'],
+ tabs:[['resumen','Resumen'],['ordenes','Órdenes de servicio'],['seguimiento','Seguimiento de operarios'],['inventario','Inventario'],['mantenimientos','Mantenimientos'],['cotizaciones','Cotizaciones']],
+ plans:[['Básico',149000,1200000,['Hasta 3 usuarios','Órdenes, inventario y clientes','Soporte por WhatsApp']],['Profesional',329000,2400000,['Hasta 10 usuarios','Seguimiento de operarios con ubicación','Avisos de mantenimiento por WhatsApp','Cotización → remisión → factura'],1],['Empresa',590000,4500000,['Usuarios ilimitados','Integración con Siigo / Siesa','Reportes y personalización','Inducción presencial'],0,'desde']]},
+vehiculos:{k:'veh',n:'Taller de vehículos',e:'🚗',c:'#2563eb',t:'#fff',
+ tag:'Para talleres de mantenimiento de carros y motos: ficha por placa, historial, avisos de mantenimiento, SOAT y tecnomecánica.',
+ feats:['Búsqueda y ficha por placa','Aviso por kilómetros o fecha, SOAT y tecnomecánica','Repuestos que se descuentan con cada servicio'],
+ tabs:[['resumen','Resumen'],['vehiculos','Vehículos'],['servicios','Servicios'],['avisos','Avisos'],['inventario','Repuestos']],
+ plans:[['Básico',99000,800000,['Hasta 3 usuarios','Placas, historial y servicios','Inventario de repuestos']],['Profesional',219000,1800000,['Hasta 10 usuarios','Avisos por WhatsApp a los clientes','SOAT y tecnomecánica','Reportes de ventas y servicios'],1],['Empresa',450000,3500000,['Varias sedes','Integración con facturación electrónica','Personalización'],0,'desde']]},
+aire:{k:'aire',n:'Aire acondicionado y refrigeración',e:'❄️',c:'#0891b2',t:'#fff',
+ tag:'Para empresas de climatización y refrigeración: hoja de vida de equipos, visitas con registro de llegada, gas y repuestos controlados.',
+ feats:['Hoja de vida de cada equipo','Visitas con registro de llegada del técnico','Gas y filtros descontados por orden'],
+ tabs:[['resumen','Resumen'],['ordenes','Órdenes de servicio'],['seguimiento','Seguimiento de técnicos'],['equipos','Equipos'],['inventario','Inventario']],
+ plans:[['Básico',129000,1000000,['Hasta 3 usuarios','Equipos, órdenes e inventario','Soporte por WhatsApp']],['Profesional',289000,2200000,['Hasta 10 usuarios','Seguimiento de técnicos con ubicación','Avisos de mantenimiento preventivo','Informe de visita para el cliente'],1],['Empresa',520000,4000000,['Usuarios ilimitados','Contratos de mantenimiento recurrentes','Integración con Siigo / Siesa'],0,'desde']]},
+metalmecanica:{k:'meta',n:'Taller metalmecánico',e:'🔩',c:'#ea580c',t:'#fff',
+ tag:'Para talleres de metalmecánica y carpintería metálica: cotización, orden de producción por etapas, remisión y factura enlazadas, e inventario de materiales.',
+ feats:['Cotización → remisión → factura en secuencia','Producción por etapas (corte, soldadura, pintura)','Materiales descontados al terminar la pieza'],
+ tabs:[['resumen','Resumen'],['cotizaciones','Cotizaciones'],['produccion','Producción'],['inventario','Inventario'],['clientes','Clientes']],
+ plans:[['Básico',169000,1500000,['Hasta 3 usuarios','Cotización, remisión y factura','Clientes e inventario']],['Profesional',359000,2800000,['Hasta 10 usuarios','Órdenes de producción por etapas','Materiales y costos por pieza','Reportes de ventas'],1],['Empresa',650000,5000000,['Usuarios ilimitados','Integración con Siigo / Siesa','Personalización a su proceso'],0,'desde']]}
+};
+var ORDER=['electricidad','vehiculos','aire','metalmecanica'];
+
+/* ---------- datos de ejemplo ---------- */
+var BASE=[4.6486,-74.1000];
+function site(i){return [BASE[0]+((i*37)%100-50)/3000,BASE[1]+((i*53)%100-50)/3000]}
+function mkOrder(id,cli,serv,op,i,mats,estado,dir){var s=site(i);return {id:id,cli:cli,serv:serv,op:op,lat:s[0],lng:s[1],dir:dir||('Dirección de '+cli),mats:mats,estado:estado||'Programada',llegada:null,cierre:null}}
+var seeds={
+elec:function(){
+ var o=[mkOrder('OS-0142','Cliente A','Instalación de tablero eléctrico','Carlos M.',3,[['BRK20',4],['CAB12',30]]),
+  mkOrder('OS-0143','Cliente B','Cambio de luminarias bodega','Andrés P.',17,[['LED60',6]]),
+  mkOrder('OS-0144','Cliente C','Revisión de cortos, local 3','Luis R.',29,[['CINTA',2]]),
+  mkOrder('OS-0139','Cliente D','Instalación de tomas oficina','Carlos M.',41,[['TOM2',8]],'Cerrada')];
+ o[3].llegada=new Date(TODAY.getTime()-86400000);o[3].cierre=new Date(TODAY.getTime()-80000000);
+ return {inv:[['CAB12','Cable THHN #12 (m)',320,150],['BRK20','Breaker 20A monopolar (und)',42,20],['LED60','Luminaria LED panel 60x60 (und)',14,10],['TOM2','Tomacorriente doble (und)',55,30],['CINTA','Cinta aislante (und)',9,12],['CAN4','Canaleta 40x25 (m)',73,25]].map(function(x){return {sku:x[0],name:x[1],stock:x[2],min:x[3]}}),
+  movs:[],orders:o,checks:[{t:addD(-1),op:'Carlos M.',ord:'OS-0139',d:12,ok:true,lat:o[3].lat,lng:o[3].lng}],
+  assets:[['Cliente A','Subestación',180,-170],['Cliente B','Planta eléctrica',90,-80],['Cliente C','Tableros',90,-100],['Cliente D','Iluminación',365,-40],['Cliente E','Puesta a tierra',365,-200]].map(function(x,i){return {id:'MP-0'+(21+i),cli:x[0],eq:x[1],cada:x[2],ult:addD(x[3])}}),
+  quotes:[['COT-0310','Cliente A','Tablero y acometida',4850000,0],['COT-0311','Cliente F','Iluminación local comercial',2140000,1],['COT-0312','Cliente B','Mantenimiento anual',1600000,0],['COT-0309','Cliente G','Puntos eléctricos oficina',980000,2]].map(function(x){return {id:x[0],cli:x[1],d:x[2],v:x[3],st:x[4]}})}
+},
+aire:function(){
+ var o=[mkOrder('OS-0210','Cliente A','Mantenimiento preventivo minisplit','Técnico 1',5,[['FILT',2]]),
+  mkOrder('OS-0211','Cliente B','Recarga de gas, cuarto frío','Técnico 2',23,[['G410',2]]),
+  mkOrder('OS-0212','Cliente C','Cambio de capacitor, chiller','Técnico 1',44,[['CAP',1]])];
+ return {inv:[['G410','Gas R410A (kg)',18,8],['G22','Gas R22 (kg)',9,5],['FILT','Filtro de aire (und)',20,10],['CAP','Capacitor 35 µF (und)',6,5],['TUB','Tubería de cobre 1/4 (m)',40,20]].map(function(x){return {sku:x[0],name:x[1],stock:x[2],min:x[3]}}),
+  movs:[],orders:o,checks:[],
+  assets:[['Cliente A','Minisplit 12.000 BTU · Oficina 2',90,-85],['Cliente B','Cuarto frío · Panadería',60,-70],['Cliente C','Chiller 20 TR',90,-30],['Cliente D','Nevera vitrina',180,-100]].map(function(x,i){return {id:'EQ-0'+(11+i),cli:x[0],eq:x[1],cada:x[2],ult:addD(x[3])}})}
+},
+veh:function(){
+ var V=[['ABC123','Carro','Chevrolet Spark','Cliente A',48200,43500,-150,12,200],['DEF456','Carro','Renault Duster','Cliente B',62000,57500,-100,200,-3],['GHI789','Carro','Mazda 3','Cliente C',30100,26000,-60,90,25],['JKL12M','Moto','Yamaha FZ 150','Cliente D',14800,11500,-40,-5,140],['MNO345','Carro','Chevrolet Joy','Cliente E',21000,18000,-200,25,300]];
+ var vs=V.map(function(x){return {placa:x[0],tipo:x[1],veh:x[2],prop:x[3],km:x[4],ultKm:x[5],ult:addD(x[6]),soat:addD(x[7]),tecno:addD(x[8]),av:null}});
+ return {vs:vs,hist:vs.map(function(v){return {f:v.ult,placa:v.placa,serv:'Cambio de aceite y filtro',km:v.ultKm,val:90000}}),
+  inv:[['ACE','Aceite motor 10W-40 (L)',60,20],['FIL','Filtro de aceite (und)',25,10],['PAS','Pastillas de freno (juego)',8,6],['LIQ','Líquido de frenos (und)',12,5],['BUJ','Bujías (und)',30,16]].map(function(x){return {sku:x[0],name:x[1],stock:x[2],min:x[3]}}),movs:[]}
+},
+meta:function(){
+ return {inv:[['LAM','Lámina CR cal. 16 (und)',22,10],['TUB','Tubo cuadrado 1½" (und)',40,20],['SOL','Soldadura E6013 (kg)',15,8],['DIS','Discos de corte (und)',30,15],['PIN','Pintura anticorrosiva (gal)',6,4]].map(function(x){return {sku:x[0],name:x[1],stock:x[2],min:x[3]}}),movs:[],
+  quotes:[['COT-0101','Cliente A','Reja de ventana x3',1450000,0],['COT-0102','Cliente B','Puerta metálica',2100000,1],['COT-0099','Cliente C','Barandas de escalera',3800000,2],['COT-0095','Cliente D','Estantería metálica',1900000,3]].map(function(x){return {id:x[0],cli:x[1],d:x[2],v:x[3],st:x[4]}}),
+  ops:[{id:'OP-045',cli:'Cliente B',prod:'Puerta metálica',st:1,mats:[['TUB',4],['LAM',2],['SOL',1]]},{id:'OP-046',cli:'Cliente A',prod:'Reja de ventana x3',st:0,mats:[['TUB',6],['DIS',2]]}],
+  cli:[['Cliente A','900.000.001-1','300 000 0001'],['Cliente B','900.000.002-2','300 000 0002'],['Cliente C','900.000.003-3','300 000 0003'],['Cliente D','900.000.004-4','300 000 0004']]}
+}};
+var ST={},TAB={},CUR=null,VQ='',VSEL=null;
+function S(k){return ST[k]||(ST[k]=seeds[k]())}
+
+/* ---------- lógica común ---------- */
+function item(s,sku){return s.inv.filter(function(i){return i.sku===sku})[0]}
+function mov(s,sku,tipo,q,ref,auto){var it=item(s,sku);it.stock+=tipo==='Entrada'?q:-q;s.movs.unshift({t:new Date(),name:it.name,tipo:tipo,q:q,ref:ref,auto:!!auto})}
+function falta(s,mats){var f=[];mats.forEach(function(m){var it=item(s,m[0]);if(it.stock<m[1])f.push(it.name)});return f}
+function consumir(s,mats,ref){mats.forEach(function(m){mov(s,m[0],'Salida',m[1],ref,true)})}
+function matTxt(s,mats){return mats.length?mats.map(function(m){return m[1]+' × '+esc(item(s,m[0]).name.replace(/ \(.*\)/,''))}).join(', '):'—'}
+function bajos(s){return s.inv.filter(function(i){return i.stock<i.min})}
+function assetNext(a){return addD(dias(a.ult)+a.cada)}
+function assetSt(a){var d=dias(assetNext(a));return d<0?['Vencido','r',d]:d<=15?['Próximo','a',d]:['Al día','v',d]}
+function vPlan(v){var nk=v.ultKm+(v.tipo==='Moto'?3000:5000),nd=addM(v.ult,6),dk=nk-v.km,dd=dias(nd);return {nk:nk,nd:nd,dk:dk,dd:dd,st:(dk<=0||dd<0)?'Vencido':(dk<=500||dd<=15)?'Próximo':'Al día'}}
+function docB(d){var n=dias(d);return n<0?bdg('Vencido '+fd(d),'r'):n<=30?bdg('Vence '+fd(d),'a'):bdg('Vigente','v')}
+function stC(t){return t==='Vencido'?'r':t==='Próximo'?'a':'v'}
+
+/* ---------- pestañas ---------- */
+var T={};
+T.resumen=function(s,k){
+ var low=bajos(s),att=[];
+ low.forEach(function(i){att.push('📦 Stock bajo: <b>'+esc(i.name)+'</b> ('+i.stock+' de mínimo '+i.min+')')});
+ var K;
+ if(k==='elec'||k==='aire'){
+  var ab=s.orders.filter(function(o){return o.estado!=='Cerrada'}).length,en=s.orders.filter(function(o){return o.estado==='En sitio'}).length;
+  var as=s.assets.filter(function(a){return assetSt(a)[1]!=='v'});
+  as.forEach(function(a){var st=assetSt(a);att.push('🗓️ '+(k==='aire'?'Equipo':'Mantenimiento')+': <b>'+esc(a.cli)+' · '+esc(a.eq)+'</b> — '+(st[2]<0?'vencido hace '+(-st[2])+' días':'en '+st[2]+' días'))});
+  s.orders.filter(function(o){return o.estado==='Programada'}).forEach(function(o){att.push('📍 Sin llegada registrada: <b>'+o.id+'</b> ('+esc(o.op)+')')});
+  K=[['Órdenes abiertas',ab],['Operarios en sitio',en],['Cerradas',s.orders.length-ab],['Bajo mínimo',low.length,low.length>0],[k==='aire'?'Equipos por atender':'Mantenimientos por atender',as.length,as.length>0]];
+ }else if(k==='veh'){
+  var pv=s.vs.filter(function(v){return vPlan(v).st!=='Al día'}),dc=s.vs.filter(function(v){return dias(v.soat)<=30||dias(v.tecno)<=30});
+  pv.forEach(function(v){var p=vPlan(v);att.push('🔧 <b>'+v.placa+'</b> '+esc(v.veh)+': mantenimiento '+p.st.toLowerCase()+' ('+p.nk+' km o '+fd(p.nd)+')')});
+  dc.forEach(function(v){att.push('📄 <b>'+v.placa+'</b>: SOAT '+fd(v.soat)+' · Tecnomecánica '+fd(v.tecno))});
+  K=[['Vehículos',s.vs.length],['Mantenimiento por atender',pv.length,pv.length>0],['Documentos por vencer',dc.length,dc.length>0],['Bajo mínimo',low.length,low.length>0],['Servicios registrados',s.hist.length]];
+ }else{
+  var ab2=s.quotes.filter(function(q){return q.st<3}).length,pf=s.quotes.filter(function(q){return q.st===2});
+  pf.forEach(function(q){att.push('🧾 Por facturar: <b>'+q.id+'</b> '+esc(q.cli)+' — '+money(q.v))});
+  K=[['Cotizaciones abiertas',s.quotes.filter(function(q){return q.st<2}).length],['Por facturar',pf.length,pf.length>0],['OP en proceso',s.ops.filter(function(o){return o.st<3}).length],['Facturado',money(s.quotes.filter(function(q){return q.st===3}).reduce(function(a,q){return a+q.v},0))],['Bajo mínimo',low.length,low.length>0]];
+ }
+ return kpis(K)+card('Requiere atención',att.length?'<ul class="att">'+att.map(function(a){return '<li>'+a+'</li>'}).join('')+'</ul>':'<span class="mut">Todo al día.</span>')+'<p class="nota">Cambia de pestaña y prueba: lo que hagas en un módulo actualiza este resumen.</p>';
+};
+T.inventario=function(s,k){
+ var rows=s.inv.map(function(i){var lo=i.stock<i.min;return '<tr><td>'+esc(i.name)+'</td><td><b>'+i.stock+'</b></td><td>'+i.min+'</td><td>'+(lo?bdg('Reponer','a'):bdg('Disponible','v'))+'</td></tr>'}).join('');
+ var f='<form data-f="entrada" class="fr"><div class="fg"><label>Material</label><select class="inp" name="sku">'+opts(s.inv.map(function(i){return [i.sku,i.name]}))+'</select></div><div class="fg"><label>Cantidad</label><input class="inp" name="q" type="number" min="1" value="10" style="width:90px"></div><button class="btn btn-a">Registrar entrada (compra)</button></form>';
+ var mv=s.movs.slice(0,8).map(function(m){return '<tr><td>'+fd(m.t)+' '+hora(m.t)+'</td><td>'+esc(m.name)+'</td><td>'+bdg(m.tipo,m.tipo==='Entrada'?'z':'g')+'</td><td>'+m.q+'</td><td>'+esc(m.ref)+(m.auto?' <span class="mut">· automático</span>':'')+'</td></tr>'}).join('')||empty(5,'Aún no hay movimientos. Cierra una orden o registra una entrada.');
+ var sug=bajos(s);
+ return card('Registrar entrada',f)+cardT('Existencias',table(['Material','Existencias','Mínimo','Estado'],rows),sug.length?bdg(sug.length+' por reponer','a'):'')+cardT('Movimientos',table(['Fecha','Material','Tipo','Cant.','Referencia'],mv))+'<p class="nota">Las salidas se generan solas al cerrar una orden o terminar una pieza; no hay que digitarlas.</p>';
+};
+T.ordenes=function(s,k){
+ var rows=s.orders.map(function(o,i){
+  var a;
+  if(o.estado==='Programada')a='<button class="btn btn-s btn-a" data-a="checkin" data-i="'+i+'">📍 Registrar llegada</button> <button class="btn btn-s" data-a="checkin" data-i="'+i+'" data-far="1">Probar fuera de zona</button>';
+  else if(o.estado==='En sitio')a='<button class="btn btn-s btn-a" data-a="cerrar" data-i="'+i+'">Cerrar y descontar materiales</button>';
+  else a='<span class="mut">Cerrada '+(o.cierre?fd(o.cierre)+' '+hora(o.cierre):'')+'</span>';
+  return '<tr><td><b>'+o.id+'</b></td><td>'+esc(o.cli)+'<div class="mut">'+esc(o.serv)+'</div></td><td>'+esc(o.op)+'</td><td>'+bdg(o.estado,o.estado==='Cerrada'?'v':o.estado==='En sitio'?'z':'a')+'</td><td class="mut">'+matTxt(s,o.mats)+'</td><td>'+a+'</td></tr>'}).join('');
+ var f='<form data-f="orden" class="fr"><div class="fg"><label>Cliente</label><input class="inp" name="cli" required placeholder="Nombre del cliente"></div><div class="fg"><label>Servicio</label><input class="inp" name="serv" required placeholder="Qué se va a hacer"></div><div class="fg"><label>Dirección</label><input class="inp" name="dir" placeholder="Dirección del trabajo"></div><div class="fg"><label>'+(k==='aire'?'Técnico':'Operario')+'</label><select class="inp" name="op">'+opts(k==='aire'?['Técnico 1','Técnico 2','Técnico 3']:['Carlos M.','Andrés P.','Luis R.'])+'</select></div><div class="fg"><label>Material</label><select class="inp" name="sku">'+opts(s.inv.map(function(i){return [i.sku,i.name]}))+'</select></div><div class="fg"><label>Cant.</label><input class="inp" name="q" type="number" min="1" value="1" style="width:70px"></div><button class="btn btn-a">Crear orden</button></form>';
+ return card('Nueva orden de servicio',f)+cardT('Órdenes',table(['Orden','Cliente / servicio',k==='aire'?'Técnico':'Operario','Estado','Materiales','Acción'],rows))+'<p class="nota">Prueba: registra la llegada, cierra la orden y revisa el inventario. “Fuera de zona” simula un operario a más de 100 m del sitio.</p>';
+};
+T.seguimiento=function(s,k){
+ var pts=s.orders.map(function(o){return [o.lat,o.lng]}).concat(s.checks.map(function(c){return [c.lat,c.lng]}));
+ var la=pts.map(function(p){return p[0]}),lo=pts.map(function(p){return p[1]});
+ var a0=Math.min.apply(0,la)-.002,a1=Math.max.apply(0,la)+.002,o0=Math.min.apply(0,lo)-.002,o1=Math.max.apply(0,lo)+.002;
+ function X(l){return 20+(l-o0)/(o1-o0)*600}function Y(l){return 280-(l-a0)/(a1-a0)*260}
+ var svg='<svg viewBox="0 0 640 300" width="100%" role="img" aria-label="Mapa de sitios y llegadas" style="background:#eef2f7;border-radius:10px;display:block">';
+ for(var g=1;g<6;g++)svg+='<line x1="'+(g*107)+'" y1="0" x2="'+(g*107)+'" y2="300" stroke="#dbe2ec"/><line x1="0" y1="'+(g*50)+'" x2="640" y2="'+(g*50)+'" stroke="#dbe2ec"/>';
+ s.orders.forEach(function(o){svg+='<rect x="'+(X(o.lng)-6)+'" y="'+(Y(o.lat)-6)+'" width="12" height="12" fill="#334155"/><text x="'+(X(o.lng)+10)+'" y="'+(Y(o.lat)-8)+'" fill="#334155">'+o.id+'</text>'});
+ s.checks.forEach(function(c){svg+='<circle cx="'+X(c.lng)+'" cy="'+Y(c.lat)+'" r="6" fill="'+(c.ok?'#16a34a':'#dc2626')+'" stroke="#fff" stroke-width="2"/>'});
+ svg+='</svg><div class="mut" style="margin-top:6px">■ sitio del trabajo · <span style="color:#16a34a">●</span> llegada registrada en zona · <span style="color:#dc2626">●</span> intento fuera de zona</div>';
+ var people=k==='aire'?['Técnico 1','Técnico 2','Técnico 3']:['Carlos M.','Andrés P.','Luis R.'];
+ var pc=people.map(function(p){var cur=s.orders.filter(function(o){return o.op===p&&o.estado==='En sitio'})[0],nx=s.orders.filter(function(o){return o.op===p&&o.estado==='Programada'})[0];
+  return '<div class="kc"><b>'+p+'</b><div style="margin-top:4px">'+(cur?bdg('En sitio · '+cur.id,'z'):nx?bdg('Pendiente · '+nx.id,'a'):bdg('Libre','g'))+'</div></div>'}).join('');
+ var rows=s.checks.map(function(c){return '<tr><td>'+fd(c.t)+' '+hora(c.t)+'</td><td>'+esc(c.op)+'</td><td>'+c.ord+'</td><td>'+c.d+' m del sitio</td><td>'+(c.ok?bdg('Llegada registrada','v'):bdg('Fuera de zona','r'))+'</td><td class="mut">'+c.lat.toFixed(5)+', '+c.lng.toFixed(5)+'</td></tr>'}).join('')||empty(6,'Aún no hay registros.');
+ return '<div class="sg">'+pc+'</div>'+card('Mapa',svg)+cardT('Registro de llegadas',table(['Hora',k==='aire'?'Técnico':'Operario','Orden','Distancia','Resultado','Ubicación'],rows))+'<p class="nota">En la versión real, la ubicación la toma el celular del '+(k==='aire'?'técnico':'operario')+' al pulsar “Llegué”. Aquí se simula para la prueba.</p>';
+};
+function assetTab(s,k,tit,nomEq){
+ var rows=s.assets.map(function(a,i){var st=assetSt(a),n=assetNext(a);return '<tr><td><b>'+a.id+'</b></td><td>'+esc(a.cli)+'</td><td>'+esc(a.eq)+'</td><td>'+fd(a.ult)+'</td><td>'+fd(n)+'</td><td>'+bdg(st[0]+(st[2]<0?' ('+(-st[2])+' d)':st[0]==='Próximo'?' ('+st[2]+' d)':''),st[1])+'</td><td><button class="btn btn-s btn-a" data-a="visita" data-i="'+i+'">Registrar visita</button></td></tr>'}).join('');
+ var f='<form data-f="asset" class="fr"><div class="fg"><label>Cliente</label><input class="inp" name="cli" required></div><div class="fg"><label>'+nomEq+'</label><input class="inp" name="eq" required></div><div class="fg"><label>Cada</label><select class="inp" name="cada">'+opts([['30','30 días'],['60','60 días'],['90','90 días'],['180','6 meses'],['365','1 año']],'90')+'</select></div><button class="btn btn-a">Agregar</button></form>';
+ return card('Agregar '+nomEq.toLowerCase(),f)+cardT(tit,table(['Código','Cliente',nomEq,'Última visita','Próxima','Estado','Acción'],rows))+'<p class="nota">Al registrar la visita, la próxima fecha se recalcula sola y el aviso desaparece.</p>';
+}
+T.mantenimientos=function(s,k){return assetTab(s,k,'Plan de mantenimiento','Instalación')};
+T.equipos=function(s,k){return assetTab(s,k,'Hoja de vida de equipos','Equipo')};
+function quotesTab(s,k){
+ var N=['Cotización','Aprobada','Remisión','Facturada'],C=['a','z','z','v'],B=['Aprobar','Generar remisión','Facturar'];
+ var rows=s.quotes.map(function(q,i){return '<tr><td><b>'+q.id+'</b></td><td>'+esc(q.cli)+'</td><td>'+esc(q.d)+'</td><td>'+money(q.v)+'</td><td>'+bdg(N[q.st],C[q.st])+'</td><td>'+(q.st<3?'<button class="btn btn-s btn-a" data-a="qnext" data-i="'+i+'">'+B[q.st]+'</button>':'<span class="mut">Completa</span>')+(k==='meta'&&q.st===1?' <button class="btn btn-s" data-a="qop" data-i="'+i+'">Crear orden de producción</button>':'')+'</td></tr>'}).join('');
+ var f='<form data-f="quote" class="fr"><div class="fg"><label>Cliente</label><input class="inp" name="cli" required></div><div class="fg"><label>Descripción</label><input class="inp" name="d" required></div><div class="fg"><label>Valor (sin IVA)</label><input class="inp" name="v" type="number" min="1" required style="width:140px"></div><button class="btn btn-a">Crear cotización</button></form>';
+ return card('Nueva cotización',f)+cardT('Cotizaciones',table(['N.º','Cliente','Descripción','Valor sin IVA','Estado','Acción'],rows))+'<p class="nota">Cada documento nace del anterior: cotización → aprobada → remisión → factura. Los valores se muestran antes de IVA.</p>';
+}
+T.cotizaciones=quotesTab;
+T.produccion=function(s){
+ var E=['Corte','Soldadura','Pintura','Listo'];
+ var rows=s.ops.map(function(o,i){var st=E.map(function(e,j){return '<span class="bdg b-'+(j<o.st?'v':j===o.st?(o.st===3?'v':'z'):'g')+'" style="margin-right:3px">'+e+'</span>'}).join('');
+  return '<tr><td><b>'+o.id+'</b></td><td>'+esc(o.cli)+'<div class="mut">'+esc(o.prod)+'</div></td><td>'+st+'</td><td class="mut">'+matTxt(s,o.mats)+'</td><td>'+(o.st<3?'<button class="btn btn-s btn-a" data-a="avanzar" data-i="'+i+'">Pasar a '+E[o.st+1]+'</button>':'<span class="mut">Terminada</span>')+'</td></tr>'}).join('');
+ var f='<form data-f="op" class="fr"><div class="fg"><label>Cliente</label><input class="inp" name="cli" required></div><div class="fg"><label>Pieza</label><input class="inp" name="prod" required></div><div class="fg"><label>Material</label><select class="inp" name="sku">'+opts(s.inv.map(function(i){return [i.sku,i.name]}))+'</select></div><div class="fg"><label>Cant.</label><input class="inp" name="q" type="number" min="1" value="2" style="width:70px"></div><button class="btn btn-a">Crear orden</button></form>';
+ return card('Nueva orden de producción',f)+cardT('Órdenes de producción',table(['Orden','Cliente / pieza','Etapa','Materiales','Acción'],rows))+'<p class="nota">Al pasar a “Listo” se descuentan los materiales del inventario automáticamente.</p>';
+};
+T.clientes=function(s){
+ var rows=s.cli.map(function(c){return '<tr><td><b>'+esc(c[0])+'</b></td><td>'+esc(c[1])+'</td><td>'+esc(c[2])+'</td></tr>'}).join('');
+ var f='<form data-f="cli" class="fr"><div class="fg"><label>Nombre</label><input class="inp" name="n" required></div><div class="fg"><label>NIT / CC</label><input class="inp" name="nit"></div><div class="fg"><label>Teléfono</label><input class="inp" name="tel"></div><button class="btn btn-a">Agregar cliente</button></form>';
+ return card('Nuevo cliente',f)+cardT('Clientes',table(['Nombre','NIT / CC','Teléfono'],rows));
+};
+function vRows(s){var q=VQ.trim().toUpperCase();
+ return s.vs.filter(function(v){return !q||(v.placa+' '+v.prop+' '+v.veh).toUpperCase().indexOf(q)>-1}).map(function(v){var p=vPlan(v);
+  return '<tr><td><b>'+v.placa+'</b></td><td>'+esc(v.veh)+'<div class="mut">'+v.tipo+' · '+v.km.toLocaleString('es-CO')+' km</div></td><td>'+esc(v.prop)+'</td><td>'+p.nk.toLocaleString('es-CO')+' km<div class="mut">o '+fd(p.nd)+'</div></td><td>'+bdg(p.st,stC(p.st))+'</td><td><button class="btn btn-s" data-a="ficha" data-p="'+v.placa+'">Ver ficha</button></td></tr>'}).join('')||empty(6,'Ninguna placa coincide.')}
+T.vehiculos=function(s){
+ var f='<form data-f="veh" class="fr"><div class="fg"><label>Placa</label><input class="inp" name="placa" required placeholder="ABC123" maxlength="6" style="width:100px;text-transform:uppercase"></div><div class="fg"><label>Tipo</label><select class="inp" name="tipo">'+opts(['Carro','Moto'])+'</select></div><div class="fg"><label>Marca y línea</label><input class="inp" name="veh" required></div><div class="fg"><label>Propietario</label><input class="inp" name="prop" required></div><div class="fg"><label>Kilometraje</label><input class="inp" name="km" type="number" min="0" required style="width:110px"></div><button class="btn btn-a">Guardar vehículo</button></form>';
+ return card('Registrar vehículo',f)+cardT('Vehículos','<div class="cb" style="padding-bottom:0"><input class="inp" id="vq" placeholder="Buscar por placa, propietario o marca…" value="'+esc(VQ)+'" style="width:100%;max-width:360px" aria-label="Buscar vehículo"></div>'+table(['Placa','Vehículo','Propietario','Próximo mant.','Estado',''],vRows(s),'vtb'))+'<div id="ficha">'+fichaHtml(s)+'</div>';
+};
+function fichaHtml(s){
+ if(!VSEL)return '';var v=s.vs.filter(function(x){return x.placa===VSEL})[0];if(!v)return '';var p=vPlan(v);
+ var h=s.hist.filter(function(x){return x.placa===v.placa}).map(function(x){return '<tr><td>'+fd(x.f)+'</td><td>'+esc(x.serv)+'</td><td>'+x.km.toLocaleString('es-CO')+' km</td><td>'+money(x.val)+'</td></tr>'}).join('')||empty(4,'Sin servicios.');
+ return card('Ficha · '+v.placa+' · '+esc(v.veh),'<div class="grid2"><div><div class="mut">Propietario</div><b>'+esc(v.prop)+'</b></div><div><div class="mut">Kilometraje actual</div><b>'+v.km.toLocaleString('es-CO')+' km</b></div><div><div class="mut">Próximo mantenimiento</div><b>'+p.nk.toLocaleString('es-CO')+' km o '+fd(p.nd)+'</b> '+bdg(p.st,stC(p.st))+'</div><div><div class="mut">SOAT · Tecnomecánica</div>'+docB(v.soat)+' '+docB(v.tecno)+'</div></div>')+cardT('Historial',table(['Fecha','Servicio','Km','Valor'],h));
+}
+var VSERV=[['Cambio de aceite y filtro',[['ACE',4],['FIL',1]],1,90000],['Frenos (pastillas)',[['PAS',1],['LIQ',1]],0,160000],['Sincronización (bujías)',[['BUJ',4]],0,120000],['Revisión general',[],1,60000]];
+T.servicios=function(s){
+ var f='<form data-f="serv" class="fr"><div class="fg"><label>Placa</label><select class="inp" name="placa">'+opts(s.vs.map(function(v){return [v.placa,v.placa+' · '+v.veh]}))+'</select></div><div class="fg"><label>Servicio</label><select class="inp" name="t">'+opts(VSERV.map(function(x,i){return [String(i),x[0]]}))+'</select></div><div class="fg"><label>Km actual</label><input class="inp" name="km" type="number" min="0" required style="width:110px"></div><button class="btn btn-a">Registrar servicio</button></form>';
+ var rows=s.hist.slice().sort(function(a,b){return b.f-a.f}).slice(0,8).map(function(x){return '<tr><td>'+fd(x.f)+'</td><td><b>'+x.placa+'</b></td><td>'+esc(x.serv)+'</td><td>'+x.km.toLocaleString('es-CO')+' km</td><td>'+money(x.val)+'</td></tr>'}).join('');
+ return card('Registrar servicio',f)+cardT('Últimos servicios',table(['Fecha','Placa','Servicio','Km','Valor'],rows))+'<p class="nota">Al registrar el servicio se descuentan repuestos y se recalcula el próximo mantenimiento.</p>';
+};
+T.avisos=function(s){
+ var rows=s.vs.map(function(v){var p=vPlan(v),m=[];if(p.st!=='Al día')m.push('mantenimiento '+p.st.toLowerCase());if(dias(v.soat)<=30)m.push('SOAT '+fd(v.soat));if(dias(v.tecno)<=30)m.push('tecnomecánica '+fd(v.tecno));if(!m.length)return '';
+  var txt='Hola '+v.prop+', su '+v.veh+' placa '+v.placa+' tiene: '+m.join(', ')+'. Agende su cita con [Tu taller].';
+  return '<tr><td><b>'+v.placa+'</b><div class="mut">'+esc(v.prop)+'</div></td><td>'+esc(m.join(', '))+'<div class="msg">'+esc(txt)+'</div></td><td>'+(v.av?bdg('Enviado '+hora(v.av),'v'):'<button class="btn btn-s btn-a" data-a="aviso" data-p="'+v.placa+'">Enviar por WhatsApp</button>')+'</td></tr>'}).join('');
+ return cardT('Avisos pendientes',table(['Vehículo','Motivo y mensaje','Acción'],rows||empty(3,'No hay avisos pendientes.')),bdg('Avisos automáticos: activos','v'))+'<p class="nota">En la versión real el aviso sale solo por WhatsApp unos días antes. Aquí solo se simula el envío.</p>';
+};
+
+/* ---------- acciones ---------- */
+var A={};
+A.checkin=function(d){var s=S(CUR.k),o=s.orders[+d.i],far=!!d.far,off=far?0.0045:(Math.random()-.5)*0.0003;
+ var lat=o.lat+off,lng=o.lng+(far?0.0005:(Math.random()-.5)*0.0003),m=Math.round(dist(o.lat,o.lng,lat,lng)),ok=m<=100;
+ s.checks.unshift({t:new Date(),op:o.op,ord:o.id,d:m,ok:ok,lat:lat,lng:lng});
+ if(ok){o.estado='En sitio';o.llegada=new Date();toast('Llegada registrada: '+o.op+' en '+o.id+' (a '+m+' m del sitio).')}
+ else toast('Fuera de zona: está a '+m+' m del sitio. No se registra la llegada.',1);
+ body()};
+A.cerrar=function(d){var s=S(CUR.k),o=s.orders[+d.i],f=falta(s,o.mats);
+ if(f.length){toast('No alcanza el inventario de: '+f.join(', ')+'. Registra una entrada.',1);return}
+ consumir(s,o.mats,o.id);o.estado='Cerrada';o.cierre=new Date();toast('Orden cerrada. Materiales descontados del inventario.');body()};
+A.visita=function(d){var s=S(CUR.k),a=s.assets[+d.i];a.ult=new Date(TODAY);toast('Visita registrada. Próxima: '+fd(assetNext(a))+'.');body()};
+A.qnext=function(d){var q=S(CUR.k).quotes[+d.i];q.st++;toast(['','Cotización aprobada.','Remisión generada.','Factura generada.'][q.st]);body()};
+A.qop=function(d){var s=S(CUR.k),q=s.quotes[+d.i];s.ops.unshift({id:'OP-0'+(47+s.ops.length),cli:q.cli,prod:q.d,st:0,mats:[['TUB',4],['DIS',1]]});toast('Orden de producción creada desde '+q.id+'.');TAB.metalmecanica='produccion';nav();body()};
+A.avanzar=function(d){var s=S(CUR.k),o=s.ops[+d.i];
+ if(o.st===2){var f=falta(s,o.mats);if(f.length){toast('No alcanza el inventario de: '+f.join(', ')+'.',1);return}consumir(s,o.mats,o.id)}
+ o.st++;toast(o.st===3?'Pieza terminada. Materiales descontados.':'Etapa actualizada.');body()};
+A.ficha=function(d){VSEL=d.p;body();var f=$('ficha');if(f)f.scrollIntoView({behavior:'smooth',block:'nearest'})};
+A.aviso=function(d){var v=S('veh').vs.filter(function(x){return x.placa===d.p})[0];v.av=new Date();toast('Aviso enviado a '+v.prop+' (simulado).');body()};
+A.reset=function(){delete ST[CUR.k];VSEL=null;VQ='';body();toast('Demo reiniciada.')};
+A.tab=function(d){TAB[CUR.key]=d.t;nav();body()};
+var F={};
+F.entrada=function(f){var s=S(CUR.k),q=+f.get('q');if(q<1)return;mov(s,f.get('sku'),'Entrada',q,'Compra',false);toast('Entrada registrada.');body()};
+F.orden=function(f){var s=S(CUR.k),q=+f.get('q'),n=s.orders.length,st=site(60+n*7);
+ s.orders.unshift({id:(CUR.k==='aire'?'OS-02':'OS-01')+(50+n),cli:f.get('cli'),serv:f.get('serv'),op:f.get('op'),lat:st[0],lng:st[1],dir:f.get('dir')||'—',mats:[[f.get('sku'),q]],estado:'Programada',llegada:null,cierre:null});toast('Orden creada.');body()};
+F.asset=function(f){var s=S(CUR.k);s.assets.push({id:(CUR.k==='aire'?'EQ-0':'MP-0')+(30+s.assets.length),cli:f.get('cli'),eq:f.get('eq'),cada:+f.get('cada'),ult:new Date(TODAY)});toast('Agregado. Próxima visita: '+fd(addD(+f.get('cada')))+'.');body()};
+F.quote=function(f){var s=S(CUR.k);s.quotes.unshift({id:'COT-0'+(320+s.quotes.length),cli:f.get('cli'),d:f.get('d'),v:+f.get('v'),st:0});toast('Cotización creada.');body()};
+F.op=function(f){var s=S(CUR.k);s.ops.unshift({id:'OP-0'+(47+s.ops.length),cli:f.get('cli'),prod:f.get('prod'),st:0,mats:[[f.get('sku'),+f.get('q')]]});toast('Orden de producción creada.');body()};
+F.cli=function(f){S(CUR.k).cli.push([f.get('n'),f.get('nit')||'—',f.get('tel')||'—']);toast('Cliente agregado.');body()};
+F.veh=function(f){var s=S('veh'),p=f.get('placa').toUpperCase().trim(),t=f.get('tipo');
+ var re=t==='Moto'?/^[A-Z]{3}\d{2}[A-Z]$/:/^[A-Z]{3}\d{3}$/;
+ if(!re.test(p)){toast('Placa inválida. '+(t==='Moto'?'Una moto lleva 3 letras, 2 números y 1 letra (ej. JKL12M).':'Un carro lleva 3 letras y 3 números (ej. ABC123).'),1);return}
+ if(s.vs.some(function(v){return v.placa===p})){toast('Esa placa ya está registrada.',1);return}
+ var km=+f.get('km');s.vs.unshift({placa:p,tipo:t,veh:f.get('veh'),prop:f.get('prop'),km:km,ultKm:km,ult:new Date(TODAY),soat:addD(365),tecno:addD(365),av:null});toast('Vehículo '+p+' guardado.');body()};
+F.serv=function(f){var s=S('veh'),v=s.vs.filter(function(x){return x.placa===f.get('placa')})[0],t=VSERV[+f.get('t')],km=+f.get('km');
+ if(km<v.km){toast('El kilometraje no puede ser menor al actual ('+v.km.toLocaleString('es-CO')+' km).',1);return}
+ var fl=falta(s,t[1]);if(fl.length){toast('No alcanza el inventario de: '+fl.join(', ')+'.',1);return}
+ consumir(s,t[1],v.placa);v.km=km;if(t[2]){v.ultKm=km;v.ult=new Date(TODAY);v.av=null}
+ s.hist.unshift({f:new Date(TODAY),placa:v.placa,serv:t[0],km:km,val:t[3]});var p=vPlan(v);toast('Servicio registrado. Próximo mantenimiento: '+p.nk.toLocaleString('es-CO')+' km o '+fd(p.nd)+'.');body()};
+
+/* ---------- pintura ---------- */
+function plansHtml(sec){return '<section><h2>Planes y valores</h2><p class="sub">Precios en pesos colombianos, antes de IVA. Implementación se paga una sola vez; la mensualidad incluye soporte y actualizaciones.</p><div class="plans">'+sec.plans.map(function(p){return '<div class="plan'+(p[4]?' hl':'')+'"><h3>'+p[0]+(p[4]?' · el más pedido':'')+'</h3><div class="p">'+(p[5]?'<small>desde </small>':'')+money(p[1]).replace('$ ','$')+'<small> / mes</small></div><div class="mut">Implementación '+(p[5]?'desde ':'')+money(p[2])+'</div><ul>'+p[3].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('')+'</div></section>'}
+function nav(){var n=$('n_'+'x');var el=$('anav');if(!el)return;var t=TAB[CUR.key];el.innerHTML=CUR.tabs.map(function(x){return '<button class="nt'+(x[0]===t?' on':'')+'" data-a="tab" data-t="'+x[0]+'">'+x[1]+'</button>'}).join('')}
+function body(){var b=$('body');if(!b)return;var s=S(CUR.k);b.innerHTML=T[TAB[CUR.key]](s,CUR.k)}
+function home(){CUR=null;document.title='NET ERP · Sistemas de gestión por sector';
+ $('root').innerHTML='<div class="w"><div class="intro"><h1>Elige tu sector y prueba el sistema</h1><p>Cada sector tiene su propio sistema ya armado, con datos de ejemplo. Entra, haz pruebas y mira cómo se adapta a tu forma de trabajar.</p></div><div class="sgrid">'+ORDER.map(function(key){var x=SEC[key];return '<a class="sc2" href="#'+key+'" style="--c:'+x.c+'"><h3>'+x.e+' '+x.n+'</h3><p>'+x.tag.split(':')[0]+'.</p><ul>'+x.feats.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul><div class="pr">Desde '+money(x.plans[0][1])+' / mes + IVA</div><div class="go">Probar demo →</div></a>'}).join('')+'</div>'
+ +'<section><h2>Cómo trabajamos</h2><div class="how"><div><b>1. Revisión</b><span>Miramos cómo trabaja hoy tu empresa.</span></div><div><b>2. Carga de datos</b><span>Pasamos clientes, catálogo e inventario desde tus hojas de Excel.</span></div><div><b>3. Capacitación</b><span>Inducción al equipo y manual paso a paso.</span></div><div><b>4. Soporte</b><span>Acompañamiento y ajustes después de arrancar.</span></div></div></section></div>';
+ mark('')}
+function sector(key){var x=SEC[key];CUR={key:key,k:x.k,tabs:x.tabs};if(!TAB[key])TAB[key]=x.tabs[0][0];document.title=x.n+' · NET ERP';
+ $('root').innerHTML='<div class="w"><a class="back" href="#inicio">← Todos los sectores</a><div class="sh"><h1>'+x.e+' '+x.n+'</h1><p>'+x.tag+'</p></div><div class="app" style="--sa:'+x.c+';--sat:'+x.t+'"><div class="ahd"><div class="logo">NET<span>ERP</span></div><span class="sec">'+x.n+'</span><div class="u">Demo · Administrador</div><button data-a="reset">Reiniciar demo</button></div><div class="anav" id="anav"></div><div class="abody" id="body"></div></div><p class="nota">Pantalla de demostración con datos de ejemplo. Todo lo que hagas aquí es una prueba y no se guarda.</p>'+plansHtml(x)+'</div>';
+ nav();body();mark(key)}
+function mark(key){$('snav').innerHTML=ORDER.map(function(k){return '<a href="#'+k+'" class="'+(k===key?'on':'')+'">'+SEC[k].n.split(' ')[0]+(k==='aire'?' / frío':'')+'</a>'}).join('')}
+function route(){var h=(location.hash||'').slice(1);if(SEC[h])sector(h);else home();window.scrollTo(0,0)}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset)});
+document.addEventListener('submit',function(e){var f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();F[f.dataset.f](new FormData(f));f.reset&&0});
+document.addEventListener('input',function(e){if(e.target.id==='vq'){VQ=e.target.value;$('vtb').innerHTML=vRows(S('veh'))}});
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
